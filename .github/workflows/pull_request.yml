@@ -90,8 +90,7 @@ jobs:
       enable_android_sdk_build: true
       enable_android_sdk_checks: false
       android_sdk_versions: '["6.4"]'
-      # -enable-testing is required by the `@testable import` in the test targets.
-      android_sdk_build_command: swift build -c release --build-tests -Xswiftc -enable-testing
+      android_sdk_build_command: swift build -c release --build-tests
   soundness:
     uses: swiftlang/github-workflows/.github/workflows/soundness.yml@main
     with:
