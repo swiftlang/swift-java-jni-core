@@ -58,7 +58,8 @@ jobs:
       enable_ios_checks: false
       enable_linux_checks: true
       linux_os_versions: '["amazonlinux2", "bookworm", "noble", "jammy", "rhel-ubi9"]'
-      linux_exclude_swift_versions: "[{\"swift_version\": \"5.9\"}, {\"swift_version\": \"5.10\"}]"
+      # There is no swift:6.4-amazonlinux2 image.
+      linux_exclude_swift_versions: "[{\"swift_version\": \"5.9\"}, {\"swift_version\": \"5.10\"}, {\"swift_version\": \"6.4\", \"os_version\": \"amazonlinux2\"}]"
       linux_pre_build_command: |
         if command -v apt-get >/dev/null 2>&1 ; then # bookworm, noble, jammy
           if command -v sudo &> /dev/null && [ "$EUID" -ne 0 ]; then
@@ -74,6 +75,22 @@ jobs:
         fi
       enable_android_sdk_build: true
       enable_android_sdk_checks: true
+  # The Android job above builds in debug only. Release builds enable
+  # cross-module optimization, which can inline this module's code into clients
+  # that import the NDK's jni.h differently (e.g. with C++ interoperability
+  # enabled), so build the tests in release as well.
+  # A separate job is needed because the emulator checks look for the test
+  # binaries in the debug build directory.
+  tests-android-release:
+    name: Test (release)
+    uses: swiftlang/github-workflows/.github/workflows/swift_package_test.yml@main
+    with:
+      enable_linux_checks: false
+      enable_windows_checks: false
+      enable_android_sdk_build: true
+      enable_android_sdk_checks: false
+      android_sdk_versions: '["6.4"]'
+      android_sdk_build_command: swift build -c release --build-tests
   soundness:
     uses: swiftlang/github-workflows/.github/workflows/soundness.yml@main
     with:

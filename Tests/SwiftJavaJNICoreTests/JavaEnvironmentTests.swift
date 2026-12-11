@@ -12,9 +12,8 @@
 //
 //===----------------------------------------------------------------------===//
 
+import SwiftJavaJNICore
 import Testing
-
-@testable import SwiftJavaJNICore
 
 #if canImport(FoundationEssentials)
 import class FoundationEssentials.ProcessInfo
