@@ -37,6 +37,7 @@ public enum JNITypes {
   public typealias jvalue = CSwiftJavaJNI.jvalue
 
   /// Construct the union in C mode, where its object field uses the runtime's type.
+  @_semantics("optimize.no.crossmodule")
   public static func objectValue(_ object: jobject?) -> jvalue {
     jvalue(l: object)
   }
@@ -50,128 +51,159 @@ public enum JNITypes {
 public struct JNIInterface {
   fileprivate let environment: JNIEnvironment
 
+  @_semantics("optimize.no.crossmodule")
   public var GetObjectClass: @convention(c) (JNIEnvironment?, jobject?) -> jclass? {
     environment.interface.GetObjectClass
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var GetMethodID: @convention(c) (JNIEnvironment?, jclass?, UnsafePointer<CChar>?, UnsafePointer<CChar>?) -> jmethodID? {
     environment.interface.GetMethodID
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var IsInstanceOf: @convention(c) (JNIEnvironment?, jobject?, jclass?) -> jboolean {
     environment.interface.IsInstanceOf
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var NewGlobalRef: @convention(c) (JNIEnvironment?, jobject?) -> jobject? {
     environment.interface.NewGlobalRef
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var DeleteGlobalRef: @convention(c) (JNIEnvironment?, jobject?) -> Void {
     environment.interface.DeleteGlobalRef
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var DeleteLocalRef: @convention(c) (JNIEnvironment?, jobject?) -> Void {
     environment.interface.DeleteLocalRef
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var NewObjectA: @convention(c) (JNIEnvironment?, jclass?, jmethodID?, UnsafePointer<jvalue>?) -> jobject? {
     environment.interface.NewObjectA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetLongField: @convention(c) (JNIEnvironment?, jobject?, jfieldID?, jlong) -> Void {
     environment.interface.SetLongField
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var GetArrayLength: @convention(c) (JNIEnvironment?, jarray?) -> jsize {
     environment.interface.GetArrayLength
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var GetByteArrayElements: @convention(c) (JNIEnvironment?, jbyteArray?, UnsafeMutablePointer<jboolean>?) -> UnsafeMutablePointer<jbyte>? {
     environment.interface.GetByteArrayElements
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var ReleaseByteArrayElements: @convention(c) (JNIEnvironment?, jbyteArray?, UnsafeMutablePointer<jbyte>?, jint) -> Void {
     environment.interface.ReleaseByteArrayElements
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetObjectArrayElement: @convention(c) (JNIEnvironment?, jobjectArray?, jsize, jobject?) -> Void {
     environment.interface.SetObjectArrayElement
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallObjectMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jobject? {
     environment.interface.CallObjectMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallBooleanMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jboolean {
     environment.interface.CallBooleanMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallByteMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jbyte {
     environment.interface.CallByteMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallCharMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jchar {
     environment.interface.CallCharMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallShortMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jshort {
     environment.interface.CallShortMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallIntMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jint {
     environment.interface.CallIntMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallLongMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jlong {
     environment.interface.CallLongMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallFloatMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jfloat {
     environment.interface.CallFloatMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallDoubleMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> jdouble {
     environment.interface.CallDoubleMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var CallVoidMethodA: @convention(c) (JNIEnvironment?, jobject?, jmethodID?, UnsafePointer<jvalue>?) -> Void {
     environment.interface.CallVoidMethodA
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetBooleanArrayRegion: @convention(c) (JNIEnvironment?, jbooleanArray?, jsize, jsize, UnsafePointer<jboolean>?) -> Void {
     environment.interface.SetBooleanArrayRegion
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetByteArrayRegion: @convention(c) (JNIEnvironment?, jbyteArray?, jsize, jsize, UnsafePointer<jbyte>?) -> Void {
     environment.interface.SetByteArrayRegion
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetCharArrayRegion: @convention(c) (JNIEnvironment?, jcharArray?, jsize, jsize, UnsafePointer<jchar>?) -> Void {
     environment.interface.SetCharArrayRegion
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetShortArrayRegion: @convention(c) (JNIEnvironment?, jshortArray?, jsize, jsize, UnsafePointer<jshort>?) -> Void {
     environment.interface.SetShortArrayRegion
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetIntArrayRegion: @convention(c) (JNIEnvironment?, jintArray?, jsize, jsize, UnsafePointer<jint>?) -> Void {
     environment.interface.SetIntArrayRegion
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetLongArrayRegion: @convention(c) (JNIEnvironment?, jlongArray?, jsize, jsize, UnsafePointer<jlong>?) -> Void {
     environment.interface.SetLongArrayRegion
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetFloatArrayRegion: @convention(c) (JNIEnvironment?, jfloatArray?, jsize, jsize, UnsafePointer<jfloat>?) -> Void {
     environment.interface.SetFloatArrayRegion
   }
 
+  @_semantics("optimize.no.crossmodule")
   public var SetDoubleArrayRegion: @convention(c) (JNIEnvironment?, jdoubleArray?, jsize, jsize, UnsafePointer<jdouble>?) -> Void {
     environment.interface.SetDoubleArrayRegion
   }
 }
 
 extension JNIEnvironment {
+  @_semantics("optimize.no.crossmodule")
   public var swiftInterface: JNIInterface {
     JNIInterface(environment: self)
   }
