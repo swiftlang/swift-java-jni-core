@@ -14,7 +14,7 @@
 
 import Testing
 
-@testable import SwiftJavaJNICore
+import SwiftJavaJNICore
 
 @Suite
 struct JavaStringTests {
