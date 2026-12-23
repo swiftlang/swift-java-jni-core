@@ -14,7 +14,7 @@
 
 import Testing
 
-@testable import SwiftJavaJNICore
+import SwiftJavaJNICore
 
 #if canImport(Dispatch)
 import Dispatch

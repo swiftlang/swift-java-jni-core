@@ -236,7 +236,7 @@ extension JavaVirtualMachine {
   /// TODO: If the use of the lock itself ends up being slow, we could
   /// use an atomic here instead because our access pattern is fairly
   /// simple.
-  static let sharedJVM: LockedState<JavaVirtualMachine?> = .init(initialState: nil)
+  package static let sharedJVM: LockedState<JavaVirtualMachine?> = .init(initialState: nil)
 
   /// The shared Java Virtual Machine, if one has been set or adopted.
   ///
