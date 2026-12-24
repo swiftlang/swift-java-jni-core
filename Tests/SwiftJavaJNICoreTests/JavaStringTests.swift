@@ -12,9 +12,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-import Testing
-
 import SwiftJavaJNICore
+import Testing
 
 @Suite
 struct JavaStringTests {
